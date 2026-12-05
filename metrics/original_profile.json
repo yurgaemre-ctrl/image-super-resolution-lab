@@ -1,0 +1,16 @@
+{
+    "filename": "cappadocia_original.jpeg",
+    "format": "JPEG",
+    "width": 960,
+    "height": 1191,
+    "megapixels": 1.143,
+    "colour_mode": "RGB",
+    "file_size_bytes": 234198,
+    "dpi": [
+        144.0,
+        144.0
+    ],
+    "exif_available": true,
+    "icc_profile_available": true,
+    "sha256": "69086e4521e80fddc740d577eef7cdde4bb64fcaa50c8c6130848d818c8afb3b"
+}
