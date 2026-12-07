@@ -1,4 +1,6 @@
-﻿# Research Journal
+# Research Journal
+
+This journal records the project through the standalone ZSSR-inspired CNN phase. For the completed bootstrap and calibration phases, see the [verified results](../article/verified_results.md) and [methodology](methodology.md).
 
 ## Project
 Bootstrapping a Photograph: Can an Image Learn to Reconstruct Itself?
@@ -21,7 +23,6 @@ Only an Instagram-derived JPEG remained.
 - Distinguish information recovery from artificial detail generation.
 
 ### Technical journey
-- Initial workplace Upscayl installation attempt.
 - Established a preliminary macOS research environment.
 - Created a private GitHub repository.
 - Profiled and fingerprinted the source photograph.

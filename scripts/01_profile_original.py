@@ -1,10 +1,12 @@
 from pathlib import Path
+
+from case_study_source import case_study_source
 from PIL import Image
 import hashlib
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 OUTPUT = ROOT / "metrics/original_profile.json"
 
 with Image.open(SOURCE) as img:

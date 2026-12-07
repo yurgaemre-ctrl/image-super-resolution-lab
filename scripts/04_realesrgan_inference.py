@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+from pathlib import Path
+
+from case_study_source import case_study_source
 from time import perf_counter
 import hashlib
 import json
@@ -10,7 +12,7 @@ from importlib.metadata import version
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 MODEL = ROOT / "models/RealESRGAN_x4plus.pth"
 OUTPUT = ROOT / "outputs/realesrgan"
 METRICS = ROOT / "metrics"
@@ -22,11 +24,6 @@ assert torch.cuda.is_available()
 
 source_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 model_hash = hashlib.sha256(MODEL.read_bytes()).hexdigest()
-
-assert source_hash == (
-    "69086e4521e80fddc740d577eef7cdde4"
-    "bb64fcaa50c8c6130848d818c8afb3b"
-)
 
 assert model_hash == (
     "4fa0d38905f75ac06eb49a7951b426670"

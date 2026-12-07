@@ -1,19 +1,21 @@
 from pathlib import Path
+
+from case_study_source import case_study_source
 from PIL import Image, ImageDraw, ImageFont
 
-root = Path(".")
-destination = root / "article" / "visuals"
+root = Path(__file__).resolve().parents[1]
+destination = root / "article" / "visuals" / "phase12"
 destination.mkdir(parents=True, exist_ok=True)
 
 methods = [
-    ("Original", root / "originals/cappadocia_original.jpeg"),
+    ("Source JPEG", case_study_source()),
     ("Nearest", root / "outputs/nearest/cappadocia_nearest_4x.png"),
     ("Bilinear", root / "outputs/bilinear/cappadocia_bilinear_4x.png"),
     ("Bicubic", root / "outputs/bicubic/cappadocia_bicubic_4x.png"),
     ("Lanczos", root / "outputs/lanczos/cappadocia_lanczos_4x.png"),
     ("Real-ESRGAN", root / "outputs/realesrgan/cappadocia_realesrgan_4x.png"),
     ("SwinIR", root / "outputs/swinir/cappadocia_swinir_4x.png"),
-    ("ZSSR", root / "outputs/zssr/cappadocia_zssr_4x.png"),
+    ("ZSSR-inspired CNN", root / "outputs/zssr/cappadocia_zssr_4x.png"),
 ]
 
 # Coordinates in the original 960 x 1191 image
@@ -43,13 +45,13 @@ for region_name, coords in regions.items():
         with Image.open(path) as source:
             image = source.convert("RGB")
 
-        scale = 1 if name == "Original" else 4
+        scale = 1 if name == "Source JPEG" else 4
         crop_coords = tuple(v * scale for v in coords)
 
         crop = image.crop(crop_coords)
 
         # Display original pixels without smoothing
-        if name == "Original":
+        if name == "Source JPEG":
             crop = crop.resize(
                 (crop.width * 4, crop.height * 4),
                 Image.Resampling.NEAREST
@@ -71,7 +73,7 @@ for region_name, coords in regions.items():
             anchor="mt"
         )
 
-        if name == "Original":
+        if name == "Source JPEG":
             draw.text(
                 (x + tile_w//2, y + 570),
                 "Source pixels enlarged for inspection",

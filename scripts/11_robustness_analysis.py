@@ -1,9 +1,10 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from calibration_metrics import pinball_loss
 from scipy.ndimage import distance_transform_edt
 from sklearn.ensemble import HistGradientBoostingRegressor
 
@@ -65,25 +66,12 @@ MODELS = [
     "M4_nonlinear"
 ]
 
-# Quantile scoring
-
-def pinball(y, q, tau):
-
-    residual = y - q
-
-    return np.mean(
-        np.maximum(
-            tau * residual,
-            (tau - 1) * residual
-        )
-    )
-
 def metrics(y, pred):
 
     return {
         **evaluate(y, pred),
-        "pinball_90": pinball(y, pred[:, 1], 0.90),
-        "pinball_95": pinball(y, pred[:, 2], 0.95)
+        "pinball_90": pinball_loss(y, pred[:, 1], 0.90),
+        "pinball_95": pinball_loss(y, pred[:, 2], 0.95)
     }
 
 # Reproduce deterministic spatial folds

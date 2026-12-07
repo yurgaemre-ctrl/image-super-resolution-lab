@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from time import perf_counter
 import ast
 import csv
@@ -10,6 +10,7 @@ import torch.nn.functional as F
 import matplotlib.pyplot as plt
 
 from PIL import Image
+from calibration_metrics import rgb_pixel_rmse
 from skimage.metrics import (
     peak_signal_noise_ratio,
     structural_similarity
@@ -337,12 +338,7 @@ ensemble_uint8 = np.clip(
     np.rint(ensemble_mean), 0, 255
 ).astype(np.uint8)
 
-error = np.sqrt(
-    np.mean(
-        (ref - ensemble_uint8.astype(np.float64)) ** 2,
-        axis=2
-    )
-)
+error = rgb_pixel_rmse(ref, ensemble_uint8)
 
 Image.fromarray(ensemble_uint8).save(
     OUTPUT / "bootstrap_ensemble_mean.png"
@@ -498,7 +494,7 @@ plt.scatter(
 plt.axhline(
     26.36975740178181,
     linestyle="--",
-    label="Original ZSSR"
+    label="Standalone ZSSR-inspired CNN"
 )
 
 plt.axhline(

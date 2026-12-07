@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+from pathlib import Path
+
+from case_study_source import case_study_source
 from time import perf_counter
 import hashlib
 import csv
@@ -12,17 +14,12 @@ from skimage.metrics import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 MODEL = ROOT / "models/RealESRGAN_x4plus.pth"
 OUTPUT = ROOT / "outputs/controlled_exact4x"
 METRICS = ROOT / "metrics"
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
-
-assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == (
-    "69086e4521e80fddc740d577eef7cdde4"
-    "bb64fcaa50c8c6130848d818c8afb3b"
-)
 
 assert hashlib.sha256(MODEL.read_bytes()).hexdigest() == (
     "4fa0d38905f75ac06eb49a7951b426670"

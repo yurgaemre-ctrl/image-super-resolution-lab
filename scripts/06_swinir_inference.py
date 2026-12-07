@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+from pathlib import Path
+
+from case_study_source import case_study_source
 from time import perf_counter
 from importlib.metadata import version
 import hashlib
@@ -14,7 +16,7 @@ from skimage.metrics import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 MODEL = ROOT / "models/SwinIR_classical_x4.pth"
 OUTPUT = ROOT / "outputs/swinir"
 CONTROL = ROOT / "outputs/controlled_exact4x"
@@ -26,11 +28,6 @@ assert torch.cuda.is_available()
 
 source_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 model_hash = hashlib.sha256(MODEL.read_bytes()).hexdigest()
-
-assert source_hash == (
-    "69086e4521e80fddc740d577eef7cdde4"
-    "bb64fcaa50c8c6130848d818c8afb3b"
-)
 
 expected_model_hash = (
     METRICS / "swinir_model_hash.txt"

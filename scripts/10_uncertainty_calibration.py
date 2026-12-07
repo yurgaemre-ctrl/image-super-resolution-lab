@@ -1,10 +1,11 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 from PIL import Image
+from calibration_metrics import upper_coverage
 from scipy.ndimage import uniform_filter, distance_transform_edt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -218,8 +219,8 @@ def evaluate(y, pred):
             np.sum(residual ** 2)
             / np.sum((y - y.mean()) ** 2)
         ),
-        "coverage_90": np.mean(y <= pred[:, 1]),
-        "coverage_95": np.mean(y <= pred[:, 2]),
+        "coverage_90": upper_coverage(y, pred[:, 1]),
+        "coverage_95": upper_coverage(y, pred[:, 2]),
         "mean_q90": pred[:, 1].mean(),
         "mean_q95": pred[:, 2].mean()
     }
@@ -312,7 +313,7 @@ for name in models:
 
     np.save(
         OUTPUT / f"{name}_heldout_predictions.npy",
-        predictions[name].astype(np.float32)
+        predictions[name]
     )
 
 results = pd.DataFrame(results)
@@ -433,10 +434,10 @@ plt.imshow(
 )
 
 plt.colorbar(
-    label="Predicted 95th percentile error"
+    label="Predicted q95 of controlled error (intensity units)"
 )
 
-plt.title("Spatial reconstruction risk")
+plt.title("Predicted 95th percentile of controlled reconstruction error")
 plt.axis("off")
 plt.tight_layout()
 

@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+from pathlib import Path
+
+from case_study_source import case_study_source
 from time import perf_counter
 import random
 import json
@@ -16,7 +18,7 @@ from skimage.metrics import (
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 CONTROL = ROOT / "outputs/controlled_exact4x"
 OUTPUT = ROOT / "outputs/zssr"
 METRICS = ROOT / "metrics"

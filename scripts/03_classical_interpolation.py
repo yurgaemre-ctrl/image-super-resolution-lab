@@ -1,6 +1,7 @@
-﻿from pathlib import Path
+from pathlib import Path
+
+from case_study_source import case_study_source
 from time import perf_counter
-import hashlib
 import csv
 import numpy as np
 from PIL import Image
@@ -10,16 +11,10 @@ from skimage.metrics import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 OUTPUT = ROOT / "outputs"
 METRICS = ROOT / "metrics"
 
-expected_hash = (
-    "69086e4521e80fddc740d577eef7cdde4"
-    "bb64fcaa50c8c6130848d818c8afb3b"
-)
-
-assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == expected_hash
 
 with Image.open(SOURCE) as img:
     icc = img.info.get("icc_profile")

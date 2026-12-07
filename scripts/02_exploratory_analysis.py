@@ -1,5 +1,6 @@
-﻿from pathlib import Path
-import hashlib
+from pathlib import Path
+
+from case_study_source import case_study_source
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -12,19 +13,13 @@ from scipy.ndimage import sobel, uniform_filter
 from skimage.measure import shannon_entropy
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "originals/cappadocia_original.jpeg"
+SOURCE = case_study_source()
 METRICS = ROOT / "metrics"
 FIGURES = ROOT / "figures"
 
 METRICS.mkdir(exist_ok=True)
 FIGURES.mkdir(exist_ok=True)
 
-expected_hash = (
-    "69086e4521e80fddc740d577eef7cdde4"
-    "bb64fcaa50c8c6130848d818c8afb3b"
-)
-
-assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == expected_hash
 
 with Image.open(SOURCE) as img:
     rgb = np.asarray(img.convert("RGB"), dtype=np.float64)

@@ -1,4 +1,4 @@
-﻿# Mathematical Framework
+# Mathematical Framework
 
 ## 1. Image representation
 
@@ -78,8 +78,7 @@ $$
 [\hat{X}^{(b)}(p)-\bar{X}(p)]^2
 $$
 
-This is a proposed experiment, not a validated uncertainty
-estimator. Spatial dependence must be considered.
+The completed experiment uses patch-resampling spread and evaluates it as a predictor of controlled reconstruction error within one photograph. See [methodology](methodology.md).
 
 ## 9. Evaluation
 

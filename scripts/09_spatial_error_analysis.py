@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
@@ -407,9 +407,9 @@ for region, group in tables[
         label=region
     )
 
-plt.xlabel("Variability decile")
+plt.xlabel("Realized variability quantile group")
 plt.ylabel("Mean pixel reconstruction RMSE")
-plt.title("Reconstruction error by variability decile")
+plt.title("Controlled reconstruction error by variability group")
 plt.legend()
 plt.grid(alpha=0.3)
 plt.tight_layout()
@@ -456,7 +456,7 @@ for replicate, group in training.groupby(
 
 plt.xlabel("Training step")
 plt.ylabel("L1 loss (100-step moving average)")
-plt.title("Bootstrap neural network convergence")
+plt.title("Training loss by bootstrap replicate")
 plt.legend(ncol=2, fontsize=8)
 plt.grid(alpha=0.3)
 plt.tight_layout()

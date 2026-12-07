@@ -1,19 +1,21 @@
 from pathlib import Path
+
+from case_study_source import case_study_source
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 
-root = Path(".")
-destination = root / "article" / "visuals"
+root = Path(__file__).resolve().parents[1]
+destination = root / "article" / "visuals" / "phase12"
 destination.mkdir(parents=True, exist_ok=True)
 
 methods = [
-    ("Original", root / "originals/cappadocia_original.jpeg"),
+    ("Source JPEG", case_study_source()),
     ("Nearest", root / "outputs/nearest/cappadocia_nearest_4x.png"),
     ("Bilinear", root / "outputs/bilinear/cappadocia_bilinear_4x.png"),
     ("Bicubic", root / "outputs/bicubic/cappadocia_bicubic_4x.png"),
     ("Lanczos", root / "outputs/lanczos/cappadocia_lanczos_4x.png"),
     ("Real-ESRGAN", root / "outputs/realesrgan/cappadocia_realesrgan_4x.png"),
     ("SwinIR", root / "outputs/swinir/cappadocia_swinir_4x.png"),
-    ("ZSSR", root / "outputs/zssr/cappadocia_zssr_4x.png"),
+    ("ZSSR-inspired CNN", root / "outputs/zssr/cappadocia_zssr_4x.png"),
 ]
 
 font = ImageFont.truetype("arial.ttf", 32)
