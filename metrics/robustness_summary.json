@@ -1,0 +1,102 @@
+{
+  "seed": 42,
+  "folds": 5,
+  "interior_pixels": 1007104,
+  "reference_block": 128,
+  "reference_buffer": 32,
+  "phase10_reproduction_verified": true,
+  "skipped_configurations": [
+    {
+      "block": 32,
+      "buffer": 64
+    }
+  ],
+  "nonlinear_quantile_crossing_corrected": true,
+  "models": [
+    {
+      "model": "M0_unconditional",
+      "block": 128,
+      "buffer": 32,
+      "fold": "pooled",
+      "train_pixels": null,
+      "pixels": 1007104,
+      "rmse": 11.1001357766,
+      "mae": 6.2698006888,
+      "r2": -0.01964812,
+      "coverage_90": 0.8896241103,
+      "coverage_95": 0.941368518,
+      "mean_q90": 14.0534117154,
+      "mean_q95": 25.1141308714,
+      "pinball_90": 2.8236578536,
+      "pinball_95": 2.0849999825
+    },
+    {
+      "model": "M1_bootstrap",
+      "block": 128,
+      "buffer": 32,
+      "fold": "pooled",
+      "train_pixels": null,
+      "pixels": 1007104,
+      "rmse": 8.314242871,
+      "mae": 3.6219907387,
+      "r2": 0.4279431978,
+      "coverage_90": 0.9030229251,
+      "coverage_95": 0.9563977504,
+      "mean_q90": 11.2396489721,
+      "mean_q95": 14.8331595111,
+      "pinball_90": 1.1660461817,
+      "pinball_95": 0.7667935854
+    },
+    {
+      "model": "M2_combined",
+      "block": 128,
+      "buffer": 32,
+      "fold": "pooled",
+      "train_pixels": null,
+      "pixels": 1007104,
+      "rmse": 8.2722800983,
+      "mae": 3.5840952983,
+      "r2": 0.4337030756,
+      "coverage_90": 0.9075467876,
+      "coverage_95": 0.9533255751,
+      "mean_q90": 11.1860193741,
+      "mean_q95": 14.6617353986,
+      "pinball_90": 1.1447418047,
+      "pinball_95": 0.7501497686
+    },
+    {
+      "model": "M3_spatial",
+      "block": 128,
+      "buffer": 32,
+      "fold": "pooled",
+      "train_pixels": null,
+      "pixels": 1007104,
+      "rmse": 8.6303494395,
+      "mae": 3.8130826097,
+      "r2": 0.3836172138,
+      "coverage_90": 0.9063830548,
+      "coverage_95": 0.9514201115,
+      "mean_q90": 11.4620730438,
+      "mean_q95": 15.4254122795,
+      "pinball_90": 1.2793599992,
+      "pinball_95": 0.8590063163
+    },
+    {
+      "model": "M4_nonlinear",
+      "block": 128,
+      "buffer": 32,
+      "fold": "pooled",
+      "train_pixels": null,
+      "pixels": 1007104,
+      "rmse": 8.1884738977,
+      "mae": 3.526467891,
+      "r2": 0.4451192243,
+      "coverage_90": 0.8990402183,
+      "coverage_95": 0.948020264,
+      "mean_q90": 11.0423258027,
+      "mean_q95": 14.2568923695,
+      "pinball_90": 1.1039152745,
+      "pinball_95": 0.7210393375
+    }
+  ]
+}
