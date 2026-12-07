@@ -171,3 +171,55 @@ without additional validation.
 - Visual improvement does not establish reconstruction accuracy.
 - Execution time represents a single inference run.
 
+
+### Standardized exact 4x controlled evaluation
+
+Reference dimensions: 960 x 1188
+Degraded dimensions: 240 x 297
+Degradation kernel: bicubic
+
+| Method | MSE | PSNR | SSIM | Consistency MSE | Time (s) |
+|---|---:|---:|---:|---:|---:|
+| Nearest | 219.1639 | 24.7231 | 0.815295 | 5.0118 | 0.0012 |
+| Bilinear | 191.7226 | 25.3041 | 0.815347 | 14.9918 | 0.0062 |
+| Bicubic | 178.4402 | 25.6159 | 0.827440 | 6.7955 | 0.0088 |
+| Lanczos | 173.0926 | 25.7480 | 0.831522 | 4.6044 | 0.0121 |
+| Real-ESRGAN | 234.6248 | 24.4271 | 0.804437 | 36.9371 | 0.2445 |
+
+### Empirical findings
+
+Lanczos outperformed all evaluated methods on
+MSE, PSNR, SSIM and downsampling consistency.
+
+Relative to Lanczos, Real-ESRGAN produced:
+
+- 35.55 percent higher reconstruction MSE.
+- 1.321 dB lower PSNR.
+- 0.027085 lower SSIM.
+- 8.02 times higher downsampling consistency MSE.
+
+### Theoretical interpretation
+
+The results are consistent with the perception-distortion
+trade-off described by Blau and Michaeli (2018).
+
+Reference:
+https://arxiv.org/abs/1711.06077
+
+Visual sharpness does not necessarily imply greater
+reconstruction fidelity.
+
+### Limitations
+
+- Single-image experiment.
+- Synthetic bicubic degradation.
+- Original high-resolution photograph unavailable.
+- Perceptual quality not formally quantified.
+- Source borders remain included.
+- Controlled neural inference is untiled.
+- Execution times are single-run measurements.
+
+The results do not establish that Real-ESRGAN
+hallucinates specific photographic details, nor that
+Lanczos universally outperforms neural reconstruction.
+
