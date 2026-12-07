@@ -1,0 +1,22 @@
+{
+  "architecture": "ZSSR-inspired residual CNN",
+  "external_pretraining": false,
+  "seed": 42,
+  "scale": 4,
+  "patch_size": 64,
+  "batch_size": 16,
+  "training_steps": 3000,
+  "learning_rate": 0.001,
+  "loss": "L1",
+  "optimizer": "Adam",
+  "tile_size": 128,
+  "padding": 16,
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "torch_version": "2.9.1+cu128",
+  "full_training_seconds": 28.443771700025536,
+  "full_inference_seconds": 1.5230704999994487,
+  "controlled_training_seconds": 27.81393579998985,
+  "controlled_inference_seconds": 0.10497460002079606,
+  "output_width": 3840,
+  "output_height": 4764
+}

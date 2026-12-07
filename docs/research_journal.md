@@ -298,3 +298,56 @@ established directly.
 Perceptual quality has not been formally quantified.
 Computational measurements are single-run observations.
 
+
+### ZSSR-inspired internal self-supervised learning
+
+Architecture: Residual convolutional neural network
+External pretrained weights: None
+External training images: None
+Training iterations: 3000 per model
+Batch size: 16
+Patch size: 64 x 64
+Optimizer: Adam
+Loss function: L1
+Random seed: 42
+Device: NVIDIA RTX 3080
+
+Two independent models were trained for full-image
+reconstruction and controlled evaluation.
+
+### Controlled evaluation results
+
+- MSE: 150.004615
+- PSNR: 26.369757 dB
+- SSIM: 0.846408
+- Downsampling consistency MSE: 5.409437
+
+### Empirical findings
+
+The image-specific network ranked second among
+seven reconstruction methods in MSE, PSNR and SSIM.
+
+Relative to Lanczos:
+
+- Reconstruction MSE decreased by 13.34 percent.
+- PSNR increased by 0.622 dB.
+- SSIM increased by 0.014885.
+- Downsampling consistency error increased.
+
+These results demonstrate that internal image
+information can support improved reconstruction
+under the specified controlled degradation protocol.
+
+### Methodological limitations
+
+The implementation is inspired by ZSSR rather than
+an exact reproduction of the published algorithm.
+
+Random patch sampling is not equivalent to formal
+statistical bootstrapping.
+
+Only one training seed has been evaluated.
+Training variability remains unquantified.
+
+The original high-resolution photograph is unavailable.
+

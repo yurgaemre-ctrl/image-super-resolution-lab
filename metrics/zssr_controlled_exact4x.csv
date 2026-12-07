@@ -1,0 +1,2 @@
+method,device,scale,reference_width,reference_height,mse,psnr_db,ssim,downsampling_consistency_mse,reconstruction_seconds,training_seconds
+zssr,CUDA,4,960,1188,150.00461501589973,26.36975740178181,0.8464078681107798,5.40943696221474,0.10497460002079606,27.81393579998985
