@@ -1,0 +1,2 @@
+width,height,pixels,grayscale_entropy_bits,mean_gradient,median_gradient,gradient_p95,mean_local_variance,patch_size
+960,1191,1143360,7.752790995193587,5.301562560373787,1.0365491546464671,26.620050481778808,487.534515290949,16
