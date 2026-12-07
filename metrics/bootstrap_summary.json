@@ -1,0 +1,23 @@
+{
+  "replicates": 10,
+  "block_size": 64,
+  "block_stride": 32,
+  "available_blocks": 63,
+  "training_steps_per_replicate": 3000,
+  "initialization_seed": 42,
+  "ensemble_metrics": {
+    "mse": 156.74710706603068,
+    "psnr_db": 26.178808266560864,
+    "ssim": 0.8419611488403705,
+    "downsampling_consistency_mse": 2.404105873550318
+  },
+  "replicate_psnr_mean": 25.91192409330275,
+  "replicate_psnr_sd": 0.19684192113455376,
+  "replicate_ssim_mean": 0.8373198534531762,
+  "replicate_ssim_sd": 0.006705602642130944,
+  "mean_pixel_variability": 1.5086450576782227,
+  "median_pixel_variability": 0.35486042499542236,
+  "p95_pixel_variability": 7.459768772125244,
+  "error_variability_correlation": 0.622185497091199,
+  "total_seconds": 254.93118610000238
+}
