@@ -94,3 +94,44 @@ Marginal entropy does not measure recoverable detail.
 Exploratory analysis completed.
 Results committed under b09b686.
 Reconstruction experiments remain outstanding.
+
+### Classical interpolation - completed
+
+Four deterministic interpolation methods were evaluated.
+
+| Method | PSNR (dB) | SSIM | Resize time (s) |
+|---|---:|---:|---:|
+| Nearest | 24.4999 | 0.813132 | 0.0195 |
+| Bilinear | 25.1850 | 0.815290 | 0.0997 |
+| Bicubic | 25.4845 | 0.826908 | 0.1459 |
+| Lanczos | 25.6563 | 0.830892 | 0.1835 |
+
+### Findings
+
+Lanczos achieved the highest PSNR and SSIM.
+Relative to nearest-neighbour interpolation, Lanczos
+reduced controlled reconstruction MSE by approximately
+23.38 percent.
+
+Lanczos is selected as the strongest classical baseline
+under the current synthetic degradation conditions.
+
+All four methods generated 3840 x 4764 pixel outputs,
+equivalent to 18.29 megapixels.
+
+### Limitations
+
+The controlled experiment uses synthetic bicubic
+degradation rather than the unknown Instagram process.
+
+The vertical scaling ratio is not exactly four.
+Source borders remain included.
+
+Execution times represent individual CPU resize operations,
+excluding file writing, rather than repeated benchmarks.
+
+The original high-resolution photograph is unavailable.
+
+### Reproducibility
+
+Code and quantitative results committed under 5b9848c.
