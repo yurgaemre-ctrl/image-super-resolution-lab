@@ -1,0 +1,2 @@
+method,device,scale,reference_width,reference_height,mse,psnr_db,ssim,downsampling_consistency_mse,reconstruction_seconds
+swinir,CUDA,4,960,1188,128.87113788346429,27.02924697676496,0.8673910411065009,0.26370650953984287,1.370783600024879

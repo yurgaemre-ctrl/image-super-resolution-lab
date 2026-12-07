@@ -1,0 +1,22 @@
+{
+  "method": "SwinIR_classical_x4",
+  "source_sha256": "69086e4521e80fddc740d577eef7cdde4bb64fcaa50c8c6130848d818c8afb3b",
+  "model_sha256": "129dc773ba2d4c07f3eb0bb116fbe692011b7cc072d9ca12797cd3748198610a",
+  "output_sha256": "5fc7c137639f565a357f80ad81d80d798651e5367d190727141de925008d0d6a",
+  "torch_version": "2.9.1+cu128",
+  "spandrel_version": "0.4.2",
+  "cuda_version": "12.8",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "precision": "FP32",
+  "scale": 4,
+  "tile_size": 256,
+  "padding": 32,
+  "input_width": 960,
+  "input_height": 1191,
+  "output_width": 3840,
+  "output_height": 4764,
+  "inference_seconds": 32.370710500050336,
+  "peak_allocated_vram_gib": 1.0696382522583008,
+  "peak_reserved_vram_gib": 3.265625,
+  "output_bytes": 11000690
+}
