@@ -52,3 +52,45 @@ but no statistical outputs or figures were generated.
 
 CUDA validation and source image integrity remain valid.
 Dependency-level diagnostic testing is required.
+
+### Exploratory spatial analysis - successful execution
+
+The initial dependency failure did not recur.
+All four analytical figures and three CSV datasets
+were successfully generated.
+
+### Empirical findings
+
+- Source image contains 1,143,360 spatial observations.
+- Horizontal lag-1 correlation: 0.988094.
+- Vertical lag-1 correlation: 0.976195.
+- Horizontal lag-64 correlation: 0.916254.
+- Vertical lag-64 correlation: 0.713704.
+- Grayscale marginal entropy: 7.752791 bits.
+- Mean gradient: 5.301563.
+- Median gradient: 1.036549.
+- Mean local variance: 487.534515.
+
+### Interpretation
+
+The photograph exhibits strong spatial dependence,
+directional anisotropy and local spatial heterogeneity.
+
+These findings motivate spatial prediction and
+image-specific learning approaches but do not establish
+reconstruction accuracy.
+
+### Methodological consideration
+
+The gradient and variance maps reveal strong horizontal
+boundary transitions. A border-excluded sensitivity
+analysis should be considered.
+
+Global correlations may reflect broad scene structure.
+Marginal entropy does not measure recoverable detail.
+
+### Status
+
+Exploratory analysis completed.
+Results committed under b09b686.
+Reconstruction experiments remain outstanding.
