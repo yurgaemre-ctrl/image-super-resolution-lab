@@ -135,3 +135,39 @@ The original high-resolution photograph is unavailable.
 ### Reproducibility
 
 Code and quantitative results committed under 5b9848c.
+
+### Real-ESRGAN reconstruction - completed
+
+- Model: RealESRGAN_x4plus
+- GPU: NVIDIA GeForce RTX 3080
+- Precision: FP32
+- Scaling factor: 4
+- Tile size: 256
+- Context padding: 32
+- Tiles processed: 20
+- Output dimensions: 3840 x 4764
+- Output pixels: 18,293,760
+- Inference time: 6.219558 seconds
+- Peak allocated VRAM: 1.235479 GiB
+- Peak reserved VRAM: 3.837891 GiB
+- Output size: 18,623,521 bytes
+
+### Preliminary visual interpretation
+
+The reconstruction exhibits sharper balloon contours,
+smoother sky regions and more pronounced landscape textures.
+
+The overall scene composition appears preserved.
+
+However, learned texture generation and noise suppression
+cannot be distinguished from authentic detail recovery
+without additional validation.
+
+### Limitations
+
+- Original high-resolution ground truth is unavailable.
+- Controlled PSNR and SSIM evaluation remains outstanding.
+- Potential tile-boundary artifacts require assessment.
+- Visual improvement does not establish reconstruction accuracy.
+- Execution time represents a single inference run.
+
