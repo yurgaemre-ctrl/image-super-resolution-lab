@@ -41,3 +41,14 @@ Windows NVIDIA CUDA environment.
 - Image-specific self-supervised learning.
 - Bootstrap-based reconstruction variability.
 - Quantitative and qualitative evaluation.
+
+### Exploratory analysis - initial execution failure
+
+Windows Application Control blocked a compiled Pandas
+dependency during import (strptime).
+
+The analytical script was committed successfully,
+but no statistical outputs or figures were generated.
+
+CUDA validation and source image integrity remain valid.
+Dependency-level diagnostic testing is required.
