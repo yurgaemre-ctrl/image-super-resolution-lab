@@ -1,5 +1,7 @@
 # Image Super-Resolution Lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24938281.svg)](https://doi.org/10.5281/zenodo.24938281)
+
 A computational photography case study by **Emre Yurga**. A colleague asked for a travel photograph for digital and printed cards. Only the Instagram copy of my Cappadocia photograph remained. I wanted to make a usable enlargement and understand what I could infer about the extra pixels and their errors.
 
 ![Cappadocia source photograph](article/visuals/cappadocia_public.jpg)
@@ -72,3 +74,9 @@ Phase 15 verified a fresh installation, CUDA execution, both official checkpoint
 ## Author and citation
 
 Research, manuscript, and Cappadocia photograph by **Emre Yurga**. Cite the project as *Image Super-Resolution Lab* by Emre Yurga. For this release, cite [version 1.0.0](https://github.com/yurgaemre-ctrl/image-super-resolution-lab/releases/tag/v1.0.0). Use [CITATION.cff](CITATION.cff) for machine-readable metadata and [references.bib](article/references.bib) for the literature. See the [software, documentation, and photographic rights notices](LICENSE.md) and [Zenodo registration instructions](release/zenodo-registration.md).
+
+### Cite the archived release
+
+> Yurga, E. (2026). Image Super-Resolution Lab: Spatial Bootstrapping and Reconstruction Uncertainty (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24938281
+
+[Zenodo record](https://zenodo.org/records/24938281) ? [Concept DOI for all versions](https://doi.org/10.5281/zenodo.24938280)

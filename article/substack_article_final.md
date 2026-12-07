@@ -173,6 +173,10 @@ The original was **960 × 1191 pixels (1.14 megapixels)**. The reconstructed ima
 
 I’d use the Real-ESRGAN enlargement for the cards and describe it as a 4× upscale of my Instagram JPEG. [Project on GitHub](https://github.com/yurgaemre-ctrl/image-super-resolution-lab) · [Reproduction guide](../docs/reproducibility.md) · [Bibliography](references.bib)
 
+**Research software citation**
+
+Yurga, E. (2026). Image Super-Resolution Lab: Spatial Bootstrapping and Reconstruction Uncertainty (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24938281
+
 What interested me most was how familiar the problem felt. In research, I often start with incomplete or imperfect observations, build a model for what I can’t observe directly, and then ask how much confidence the evidence supports. Here I could deliberately remove information, compare the reconstruction with a reference I still had, and see how those errors varied across the image. For the enlargement I would print, I had to live with the same gap that started the exercise: the original capture was missing.
 
 A photograph turned out to be a particularly useful way of exploring that problem. Unlike many datasets, I could actually see what different statistical and computational assumptions produced.

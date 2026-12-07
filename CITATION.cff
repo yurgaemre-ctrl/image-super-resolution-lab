@@ -1,13 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this case study, cite this software version and credit the photograph separately. See LICENSE.md for rights by asset type."
 type: software
-title: "Image Super-Resolution Lab"
+title: "Image Super-Resolution Lab: Spatial Bootstrapping and Reconstruction Uncertainty"
 authors:
   - given-names: Emre
     family-names: Yurga
 repository-code: "https://github.com/yurgaemre-ctrl/image-super-resolution-lab"
-url: "https://github.com/yurgaemre-ctrl/image-super-resolution-lab"
+url: "https://zenodo.org/records/24938281"
+doi: "10.5281/zenodo.24938281"
 version: "1.0.0"
+date-released: "2026-12-07"
 abstract: "A computational photography case study of Cappadocia investigating single-image super-resolution, internal self-supervised learning, spatial block bootstrapping, reconstruction fidelity, and within-image uncertainty calibration."
 keywords:
   - computational photography
