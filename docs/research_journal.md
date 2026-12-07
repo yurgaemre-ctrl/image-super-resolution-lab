@@ -244,3 +244,57 @@ https://arxiv.org/abs/2108.10257
 Repository:
 https://github.com/JingyunLiang/SwinIR
 
+
+### SwinIR reconstruction and controlled evaluation
+
+Model: Classical SwinIR x4
+Device: NVIDIA RTX 3080
+Precision: FP32
+
+Full-image reconstruction:
+
+- Inference time: 32.370711 seconds
+- Peak allocated VRAM: 1.069638 GiB
+- Peak reserved VRAM: 3.265625 GiB
+- Output size: 11000690 bytes
+- Output dimensions: 3840 x 4764
+
+Controlled exact 4x evaluation:
+
+- MSE: 128.871138
+- PSNR: 27.029247 dB
+- SSIM: 0.867391
+- Downsampling consistency MSE: 0.263707
+- Reconstruction time: 1.370784 seconds
+
+### Empirical findings
+
+SwinIR outperformed all five previously evaluated
+methods across all four quantitative accuracy metrics.
+
+Relative to Lanczos:
+
+- Reconstruction MSE decreased by 25.55 percent.
+- PSNR increased by 1.281 dB.
+- SSIM increased by 0.035869.
+- Downsampling consistency MSE decreased by 94.27 percent.
+
+### Preliminary visual interpretation
+
+SwinIR appears to retain a more conservative
+photographic representation than Real-ESRGAN.
+
+### Limitations
+
+Classical SwinIR was trained for a degradation process
+aligned with our synthetic bicubic evaluation.
+
+This alignment may favour SwinIR over Real-ESRGAN.
+
+The original high-resolution photograph remains
+unavailable. Authentic detail recovery cannot be
+established directly.
+
+Perceptual quality has not been formally quantified.
+Computational measurements are single-run observations.
+
