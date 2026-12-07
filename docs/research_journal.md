@@ -223,3 +223,24 @@ The results do not establish that Real-ESRGAN
 hallucinates specific photographic details, nor that
 Lanczos universally outperforms neural reconstruction.
 
+
+### SwinIR model selection
+
+Model: 001_classicalSR_DIV2K_s48w8_SwinIR-M_x4
+Training dataset: DIV2K
+Task: Classical single-image super-resolution
+Scaling factor: 4
+Inference framework: Spandrel / PyTorch / CUDA
+
+Research hypothesis:
+
+A distortion-oriented transformer reconstruction may
+achieve higher numerical fidelity than adversarial
+Real-ESRGAN reconstruction under bicubic degradation.
+
+Reference:
+https://arxiv.org/abs/2108.10257
+
+Repository:
+https://github.com/JingyunLiang/SwinIR
+
