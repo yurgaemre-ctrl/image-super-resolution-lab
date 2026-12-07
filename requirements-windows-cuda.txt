@@ -1,6 +1,7 @@
 colorama==0.4.6
 contourpy==1.4.0
 cycler==0.12.1
+einops==0.8.2
 filelock==4.2.4
 fonttools==4.69.1
 fsspec==2026.9.0
@@ -19,9 +20,11 @@ pandas==3.1.2
 pillow==13.0.0
 pyparsing==3.3.3
 python-dateutil==4.0.0
+safetensors==0.8.0
 scikit-image==0.26.0
 scipy==1.18.1
 setuptools==84.2.1
+spandrel==0.4.2
 sympy==1.14.0
 tifffile==2026.11.26
 torch==2.9.1+cu128
